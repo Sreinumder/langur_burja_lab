@@ -8,7 +8,18 @@ A single-file, offline-friendly Langur Burja tracker for recording rolls, shake 
 | --- | --- |
 | [`langur_burja_lab_v3.html`](langur_burja_lab_v3.html) | Current application |
 | [`vercel.json`](vercel.json) | Vercel static deployment config |
+| [`.gitignore`](.gitignore) | Local OS and Vercel CLI files |
 | [`README.md`](README.md) | Project documentation |
+
+## Code Layout
+
+The app stays in one HTML file so it keeps working offline and needs no build step. The file is organized into three clear blocks:
+
+1. **Styles** — CSS variables and component styles in `<style>`.
+2. **Markup** — semantic tabs, cards, and modals in `<main>` and the modal section.
+3. **Application** — one `<script>` with labelled sections for storage/migration, money helpers, forms, analysis, history, charts, CSV, settings, and events.
+
+Shared helpers keep the analysis and import/export paths consistent; there is no generated or minified code to rebuild.
 
 ## Run Locally
 
@@ -52,7 +63,7 @@ No build step is required for this static site.
 - Custom shake methods and editable face order
 - Stake presets with editable `500` / `1000` values
 - Payout rule selection and automatic return/net calculation
-- Full scrollable roll history with 24-hour times, outcome colors, and bet markers; the Data tab is now a full-height history view, and a back-to-latest button appears when you scroll away from the newest roll
+- Full scrollable roll history with 24-hour times, outcome colors, and bet markers; the Data tab is a full-height history view with a back-to-latest button that appears when you scroll away from the newest roll
 - Data-tab **Copy CSV** button copies the entire saved log to the clipboard in one tap, using the current CSV title; it falls back to a temporary textarea when the clipboard API is unavailable
 - Delete controls only appear when history details are expanded; compact rows have no delete crosses
 - Full-detail history rows showing shakes, money, per-shape bets, next-pick hit/miss, and notes
